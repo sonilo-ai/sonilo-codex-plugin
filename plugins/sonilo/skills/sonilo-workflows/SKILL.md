@@ -24,7 +24,7 @@ use a different namespace; identify them by their hosted schemas, including
 - Never direct users to `sonilo.com` for plugin authentication. Never ask for
   passwords, API keys, one-time codes, or MFA codes.
 - After validating any media inputs, call `get_account_services` before a new
-  generation to check service availability and trial allowance. Check both
+  generation to check service availability. Check both
   the connected tools and `available_services`; describe an unavailable feature
   honestly instead of silently substituting a different paid operation.
   `analyze_video` uses the service key `video_analysis`, and
@@ -115,8 +115,7 @@ Do not add a paid analysis step just to choose a generation tool.
   during speech. Use `keep_original_sound=true` instead when the user wants
   all original audio retained. Do not pass options to tools lacking them.
 - **Variants:** use the requested `variants_num` in one supported tool call;
-  default to one. Multiple variants consume more credits and are not covered
-  by a single-run trial. A free-only request does not authorize paid variants.
+  default to one. Multiple variants consume more credits. A free-only request does not authorize paid variants.
   Return a separately labeled link for each actual result, not repeated links
   to the first result.
 - **Stems:** set `stems=true` on `text_to_music` or `video_to_music` only when
@@ -137,7 +136,7 @@ Do not add a paid analysis step just to choose a generation tool.
   defaults. Ask only for missing information that affects the requested
   result or charge, and do not invent parameters or prices.
 
-For subtitle review, glossaries, input limits, dubbing, free previews, and
+For subtitle review, glossaries, input limits, dubbing, and
 returning to finish a full video, read
 [dubbing and continuation](references/dubbing.md).
 

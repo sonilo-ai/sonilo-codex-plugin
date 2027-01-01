@@ -65,7 +65,6 @@ shows only the old tools, restart the app before starting a new conversation.
 - Keep names and terms intact in translations, and set how the dub pronounces them, with a glossary
 - Ask for a music brief, a sound-design brief, or both for a video
 - Use a video, audio, or subtitle file from your computer by uploading it to Sonilo
-- Use an eligible account's 15-second dubbing preview, then request a full video
 - Check available account services and historical usage
 - Retrieve an existing generation after waiting or a timeout without resubmission
 
@@ -83,7 +82,7 @@ bundled here; local files go through the hosted upload tool instead.
 - "Generate 30 seconds of jazz with separate drums and bass tracks."
 - "Translate this video into English subtitles first. I will correct the product names before dubbing: `<public HTTPS video URL>`"
 - "Translate this demo into Japanese subtitles and keep the name Sonilo as written: `<public HTTPS video URL>`"
-- "Let me try English dubbing for free: `<public HTTPS video URL>`"
+- "Dub this demo into English: `<public HTTPS video URL>`"
 - "Add music to `~/Videos/launch.mp4` and give me the finished video."
 - "Is the English dubbing task from earlier finished?"
 
@@ -92,12 +91,11 @@ or attachment is not a hosted media URL: when the hosted `create_upload_url`
 tool is available and Codex can run the upload, the plugin uploads a file you
 name to temporary storage on your Sonilo Platform account and uses the link it
 gets back; otherwise it asks for a public HTTPS URL. The plugin returns actual result
-links for previews, subtitles, videos, variants, and stems.
+links for subtitles, videos, variants, and stems.
 
 ### Account status and continuation
 
-The plugin checks available services and trial allowance with
-`get_account_services` before new work, and reports the cash balance only when
+The plugin checks available services with `get_account_services` before new work, and reports the cash balance only when
 you ask for it. Historical spending comes from `get_usage` and is not used as
 a balance.
 
@@ -105,16 +103,15 @@ Credit errors are explained in plain terms, with no links, prices, or purchase
 steps, and generation is not retried automatically. Purchases are not
 available through the plugin.
 
-After a preview or a rejected request, ask to continue with the same video.
-The plugin retrieves any existing task before submitting new work. A full
-video after a preview is a new generation of the original source, not a free
-extension of the preview task.
+After a rejected request, ask to continue with the same video. The plugin
+retrieves any existing task before submitting new work.
 
 ## Billing
 
 Generation, transcription, dubbing, and video-analysis tools can consume
-existing account credits. Available free runs depend on the service and
-account; dubbing previews require one target language and no supplied script.
+your account balance. New accounts get $1 in free credit for signing up with a
+verified email, no card needed. Until money is added, it works for music and
+sound effects, not for video translation, subtitles, or video analysis.
 Multiple music variants and multi-language dubbing can cost more. Account and usage
 tools (`get_account_services`, `get_usage`, `get_generation_task`) are
 read-only and never incur a charge. Uploading a file is also free. Paid tools run only after you explicitly

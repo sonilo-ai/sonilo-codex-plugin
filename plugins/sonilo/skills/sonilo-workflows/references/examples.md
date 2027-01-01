@@ -13,9 +13,9 @@ result; substitute actual account data for illustrative numbers.
 | “Dub my 10-minute lecture into Spanish.” + video URL | Do not call a tool. Explain that dubbing accepts videos up to 300 seconds and suggest a shorter cut. |
 | “Add music to the clip at ~/Videos/launch.mp4 and give me the finished video.” | Call `create_upload_url` with the file's name and exact size, PUT the file to the returned `upload_url`, then run `video_to_video_music` once with the returned `file_url`. Say first that the file will be uploaded to temporary storage on the user's Sonilo Platform account. “Here is your new video with music: [video].” Never show `upload_url`, and do not present `file_url` as a result. If the upload cannot run here, ask for a public HTTPS link instead. |
 | “Add relaxed music and waves to this 20-second beach video and give me the finished video.” + video URL | Run `video_to_video_sound` once. “Here is your new video with music and wave effects: [video].” |
-| “Let me try English dubbing for free on this one-minute Chinese video.” + video URL | Check single-language, no-script trial eligibility. If confirmed and the task succeeds with a trimmed preview: “Here is the first 15 seconds in English: [preview]. The remaining 45 seconds have not been processed.” Otherwise explain that a free preview is unavailable without submitting a paid job. |
+| “Let me try English dubbing for free on this one-minute Chinese video.” + video URL | Do not submit a job. “There is no free version of video translation right now, and the free credit for new accounts does not cover it. Nothing was started.” |
 | “That preview sounds good. Dub the whole one-minute video.” | Refresh services, check for an existing full-video task, then submit once using the original source and English settings. “I will check your account and use the same video and language for the full version.” Do not claim it is already complete. |
-| “How much balance do I have, and how many free music runs remain?” | Call `get_account_services`. If it returns `cash_balance="2.5001"`, `currency="USD"`, and `trial.text_to_music.remaining=1`: “Your current cash balance is USD 2.5001. You have 1 free text-to-music run remaining.” Use actual returned values. If balance is missing: “The service did not return your cash balance.” Missing trial data is unknown, not zero. |
+| “How much balance do I have, and do I get free music runs?” | Call `get_account_services`. If it returns `cash_balance="2.5001"` and `currency="USD"`: “Your current cash balance is USD 2.5001. There are no separate free runs; music is paid from your balance.” Use actual returned values. If balance is missing: “The service did not return your cash balance.” |
 | “Generate another 30-second upbeat track.” when rejected for insufficient balance | “The service reports insufficient balance.” Add “Generation did not start” only for a confirmed pre-generation rejection. No link, price, automatic retry, or instructions to purchase. |
 | “Continue the English video from before.” | Retrieve any prior task. Submit once only after a confirmed rejection or when the only completed task is a preview and the user wants the full video: “I will use the same video and English settings.” Do not claim the account can now cover it. |
 | “I am new to Sonilo. How do I ask for music for a café ad?” | No generation. “Send a public HTTPS video link, or name a video file on your computer, and say: ‘Add warm, relaxed jazz to this 30-second café ad.’” For more examples, link to `https://platform.sonilo.com/mcp`. |
@@ -36,8 +36,7 @@ Omit unconfirmed facts. Credit errors carry no links, prices, or purchase steps.
 
 **User:** “再免費試一次英文配音。”
 
-**Reply when the dubbing trial is confirmed exhausted:** “你的英文配音免費試用
-次數已用完，這次沒有開始生成。”
+**Reply:** “影片翻譯目前沒有免費版本，新帳戶的免費額度也不適用，這次沒有開始生成。”
 
-A zero remaining trial count alone does not prove insufficient paid balance.
+A zero `remaining` count in `trial` does not prove insufficient paid balance.
 For a free-only request, do not submit a paid job to test whether it will work.
