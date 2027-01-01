@@ -3,11 +3,15 @@
 ## Answer account questions
 
 - `get_account_services` supplies available services and, when present,
-  `trial[service].granted`, `used`, and `remaining`. Name the service when
-  reporting counts; a music trial does not cover a different endpoint.
-- An absent or null `trial` does not mean zero balance or unlimited free use.
-  A missing service entry does not establish a free trial. Zero trial runs
-  does not establish zero paid balance; existing paid access may still work.
+  `trial[service]` with `granted`, `used`, and `remaining` free calls. Free
+  calls are not offered at the moment, so `remaining` is normally 0. That does
+  not establish that a call will fail or that the balance is zero; the call is
+  paid from the balance. Never refuse an authorized request because of it.
+- New accounts get $1 in free credit for signing up with a verified email, no
+  card needed. It is part of `cash_balance`. Until money is added, it works for
+  music and sound effects, including audio ducking, but not for `dubbing`,
+  `generate_video_subtitles`, or `analyze_video`. Never promise a user that
+  their account has it; report the returned balance.
 - `get_usage` supplies requests, durations, and spending for its date range.
   `summary.total_cost` is spending, never the remaining cash or credit balance.
 - Report the cash balance only when the user asks for it. `get_account_services`
@@ -18,14 +22,14 @@
 - `"0.0000"` is a known zero; missing, null, or invalid balance data is
   unavailable, not zero. The balance is a query-time snapshot, not a reserved
   amount or a guarantee that another generation can run. Zero cash does not
-  establish that generation is unavailable: trials or invoiced billing may
-  still apply. Let the generation service enforce billing for an authorized
+  establish that generation is unavailable: invoiced billing may still apply. Let the generation service enforce billing for an authorized
   request.
 
 ## Credit rejections
 
-- Distinguish `trial_exhausted`, `insufficient_balance`, unavailable service,
-  authentication failure, and a failed generation. Do not describe every
+- Distinguish `insufficient_balance`, `free_credit_model` (the free credit for
+  new accounts does not cover this tool), `trial_exhausted`, unavailable
+  service, authentication failure, and a failed generation. Do not describe every
   failure as exhausted credits.
 - Explain the actual error in one or two neutral sentences. For a confirmed
   rejection before task creation, say generation did not start. Report no
