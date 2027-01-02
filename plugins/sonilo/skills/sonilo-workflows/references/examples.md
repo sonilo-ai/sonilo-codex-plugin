@@ -24,6 +24,11 @@ result; substitute actual account data for illustrative numbers.
 | “Add light music to my travel narration, but keep my voice clear.” + video URL | Use the requested output type with `preserve_speech=true` and `ducking=true` where supported. Link to the actual processed output, not an unducked alternative. |
 | “At 2–3 seconds add a door closing; at 5–7 seconds add rain.” + video URL | Use the requested SFX output type. For the hosted contiguous-segment schema, encode 0–2 no added effects, 2–3 door closing, 3–5 no added effects, and 5–7 rain. Return the actual audio or video after success. |
 | “Generate 30 seconds of jazz and give me separate drums and bass for editing.” | `text_to_music` with `duration=30`, `stems=true`. Return [complete music], [drums], [bass], and other actual stem URLs. A stems-only failure does not invalidate the complete music. |
+| “Make a 5-second video of a red fox running through fresh snow.” | Call `list_models` with `kind="video"`, then `generate_video` once with `seconds=5`. Check the same task with `get_model_result`. “Here is your video, made with Seedance 2.5: [video].” Name the model actually used. |
+| “Turn this product photo into a short video and add soft piano.” + image URL | Run `generate_video` with `first_frame_url` and `sound=false`. After it succeeds, pass its URL to `video_to_video_music` once. Return the scored video. If the music fails: “The video is ready, but the music was not added: [silent video].” |
+| “Make a square picture of a glass bottle on a marble table.” | Call `list_models` with `kind="image"`, then `generate_image` once with `ratio="1:1"`. Return the image link. |
+| “Put the bottle in ~/Pictures/bottle.png on a beach.” | Upload the file with `create_upload_url`, choose an image model whose `max_images` is at least 1, then run `generate_image` with `reference_image_urls`. |
+| “Which video model is the cheapest?” | “Prices are not shown in this plugin.” Name the models that fit the request and let the user choose. Do not guess, search the web, or link to prices. |
 
 ## Concrete credit-error replies
 

@@ -1,6 +1,6 @@
 ---
 name: sonilo-workflows
-description: Create licensed music, sound effects, mixed videos, translated subtitles, and dubbed videos with a Sonilo Platform account. Preserve speech, request variants or stems, keep names and terms intact with a glossary, and retrieve existing tasks. Validate public HTTPS media inputs before any tool call, and send a local file only through Sonilo's own upload tool; never direct users to pricing, checkout, subscriptions, or credit recharge.
+description: Create licensed music, sound effects, mixed videos, translated subtitles, and dubbed videos, and generate new videos and images, with a Sonilo Platform account. Preserve speech, request variants or stems, keep names and terms intact with a glossary, and retrieve existing tasks. Validate public HTTPS media inputs before any tool call, and send a local file only through Sonilo's own upload tool; never direct users to pricing, checkout, subscriptions, or credit recharge.
 ---
 
 # Sonilo Workflows
@@ -30,6 +30,8 @@ use a different namespace; identify them by their hosted schemas, including
   `analyze_video` uses the service key `video_analysis`, and
   `generate_video_subtitles` uses the service key `proofread`; other
   generation tools in the routing table use their tool name as the service key.
+  New videos and images are the exception: for them, call `list_models`
+  instead of `get_account_services`.
 - For account questions or a credit rejection, read
   [account and links](references/account-and-links.md). `get_usage` reports
   historical spending, not the remaining balance.
@@ -37,7 +39,7 @@ use a different namespace; identify them by their hosted schemas, including
 ## Validate remote media inputs
 
 Before calling any Sonilo MCP tool for a media-input request, validate every
-user-supplied video, audio, and subtitle URL.
+user-supplied video, audio, image, and subtitle URL.
 
 - Require a publicly reachable `https://` URL. Reject `http://`, `file://`,
   localhost, loopback, link-local, private-network, and other non-public URLs.
@@ -60,8 +62,8 @@ environment can send the file's bytes in an HTTP PUT.
    file will be uploaded to temporary storage on the user's Sonilo Platform
    account. Do not upload files the user did not name.
 2. Call `create_upload_url` with the file's name and its exact size in bytes.
-   It is free and creates no task. It accepts video, audio, `.srt`, and `.vtt`
-   files up to `max_upload_size_mb` from `get_account_services`.
+   It is free and creates no task. It accepts video, audio, image, `.srt`, and
+   `.vtt` files up to `max_upload_size_mb` from `get_account_services`.
 3. Send the raw bytes to the returned `upload_url` with one HTTP PUT, for
    example `curl -T <path> "<upload_url>"`, adding no authorization header.
    A 403 means the size did not match or the URL expired: request a new URL
@@ -98,15 +100,26 @@ explicit, sufficiently specified generation request.
 | Editable translated subtitles before dubbing | `generate_video_subtitles` |
 | A dubbed video per requested language | `dubbing` |
 | A creative brief for a video | `analyze_video` (also potentially charged; `mode` picks the brief) |
+| A new video from a description or a picture | `generate_video` |
+| A new or edited image | `generate_image` |
+| Models for new videos and images | `list_models` (free) |
+| Progress or result of a new video or image | `get_model_result` |
 | Available services and account status | `get_account_services` |
 | Historical usage and spend | `get_usage` |
-| Progress or results of an existing task | `get_generation_task` |
-| Make a local video, audio, or subtitle file usable as an input | `create_upload_url` (free; see Use a local file) |
+| Progress or results of any other existing task | `get_generation_task` |
+| Make a local video, audio, image, or subtitle file usable as an input | `create_upload_url` (free; see Use a local file) |
 
 Use video-producing tools for a new video with the generated audio mixed in;
 do not substitute them for an audio-only request. Prefer a single combined
 music-and-effects tool over two separate generations for the same request.
 Do not add a paid analysis step just to choose a generation tool.
+
+For a new video or image, read [new videos and images](references/video-and-images.md)
+first. Do not use `generate_video` to add sound to a video the user already has.
+
+The hosted server also has a `chat` tool that asks another language model and
+is charged. Answer the user yourself. Call `chat` only when the user names
+another model and asks you to question it.
 
 ## Creative controls
 
@@ -146,6 +159,7 @@ returning to finish a full video, read
    requested parameters in the conversation so the same work can be retrieved.
 2. `status: processing` means started, not finished. Poll `get_generation_task`
    with the same ID, waiting about 5–10 seconds between checks when available.
+   For `generate_video` and `generate_image`, use `get_model_result` instead.
 3. After a timeout or interruption with a task ID, retrieve that task. Do not
    submit a new generation. Without a task ID, report that submission status
    is unknown; do not claim no charge or blindly retry an ambiguous request.

@@ -9,8 +9,9 @@
   paid from the balance. Never refuse an authorized request because of it.
 - New accounts get $1 in free credit for signing up with a verified email, no
   card needed. It is part of `cash_balance`. Until money is added, it works for
-  music and sound effects, including audio ducking, but not for `dubbing`,
-  `generate_video_subtitles`, or `analyze_video`. Never promise a user that
+  music and sound effects, including audio ducking, and for some image models,
+  but not for `generate_video`, `dubbing`, `generate_video_subtitles`, or
+  `analyze_video`. Never promise a user that
   their account has it; report the returned balance.
 - `get_usage` supplies requests, durations, and spending for its date range.
   `summary.total_cost` is spending, never the remaining cash or credit balance.
@@ -28,7 +29,7 @@
 ## Credit rejections
 
 - Distinguish `insufficient_balance`, `free_credit_model` (the free credit for
-  new accounts does not cover this tool), `trial_exhausted`, unavailable
+  new accounts does not cover this tool or model), `trial_exhausted`, unavailable
   service, authentication failure, and a failed generation. Do not describe every
   failure as exhausted credits.
 - Explain the actual error in one or two neutral sentences. For a confirmed

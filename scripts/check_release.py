@@ -43,6 +43,8 @@ PAID_TOOL_NAMES = {
     "generate_video_subtitles",
     "dubbing",
     "analyze_video",
+    "generate_video",
+    "generate_image",
 }
 
 
@@ -191,7 +193,7 @@ def check_local() -> None:
     require(manifest.get("homepage") == "https://platform.sonilo.com", "homepage must use Sonilo Platform")
 
     interface = manifest.get("interface", {})
-    require(interface.get("shortDescription") == "Music, sound effects & dubbing", "portal subtitle is out of sync")
+    require(interface.get("shortDescription") == "Music, sound, video & images", "portal subtitle is out of sync")
     require(len(interface["shortDescription"]) <= 30, "portal subtitle exceeds 30 characters")
     default_prompts = interface.get("defaultPrompt")
     require(
@@ -227,6 +229,23 @@ def check_local() -> None:
         )
     require("Video soundtrack generation" in capabilities, "video soundtrack capability is missing")
     require("Video sound-effect generation" in capabilities, "video sound-effect capability is missing")
+    require("Video generation" in capabilities, "video generation capability is missing")
+    require("Image generation" in capabilities, "image generation capability is missing")
+    # 1.1.0 was also rejected for its description. Ours was 818 characters then,
+    # 605 when 1.2.0 was approved.
+    require(len(interface["longDescription"]) <= 650, "long description exceeds 650 characters")
+    publication = manifest.get("extensions", {}).get("com.openai", {}).get("publication", {})
+    texts = [*default_prompts, interface["shortDescription"], publication.get("release_notes", "")]
+    bullets = interface["longDescription"].count("•")
+    for locale, translation in publication.get("translations", {}).items():
+        texts.append(translation["description"])
+        require(
+            translation["description"].count("•") == bullets,
+            f"{locale} description does not match the English one",
+        )
+    for text in texts:
+        for term in LISTING_COMMERCE_TERMS:
+            require(term not in text.lower(), f"listing text must not mention {term!r}: {text[:60]!r}")
     expected_urls = {
         "websiteURL": "https://platform.sonilo.com",
         # All four listing URLs are required for a public MCP listing; homepage
@@ -346,6 +365,20 @@ def check_local() -> None:
         require(limit in guidance, f"guidance must state the input limit: {limit}")
     for name in ("audio_ref_url", "cover_ref_url", "detect_speakers", "detect_emotions", "export_stems"):
         require(name not in guidance, f"guidance must not suggest {name}, which the hosted MCP does not offer")
+    # New videos and images come back from their own result tool, and prices are
+    # not shown to ChatGPT or Codex (app/services/mcp_models.py).
+    for tool_name in ("list_models", "get_model_result"):
+        require(f"`{tool_name}`" in skill, f"skill is missing {tool_name}")
+    require(
+        "Fetch it with `get_model_result`, never with\n  `get_generation_task`" in guidance,
+        "guidance must keep the two result tools apart",
+    )
+    require(
+        "Do not guess, search the web, or link to\n   prices" in guidance,
+        "guidance must not send users looking for model prices",
+    )
+    require("never start\n  it again" in guidance, "guidance must not restart a video that is being made")
+    require("another model and asks you to question it" in skill, "skill must keep the charged chat tool opt-in")
     for path in PURCHASE_PATHS:
         require(path not in guidance, f"guidance must not link a purchase page ({path})")
     require(
