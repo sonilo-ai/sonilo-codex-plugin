@@ -30,7 +30,8 @@ use a different namespace; identify them by their hosted schemas, including
   `analyze_video` uses the service key `video_analysis`, and
   `generate_video_subtitles` uses the service key `proofread`; other
   generation tools in the routing table use their tool name as the service key.
-  New videos and images are the exception: check them with `list_models`.
+  New videos and images are the exception: for them, call `list_models`
+  instead of `get_account_services`.
 - For account questions or a credit rejection, read
   [account and links](references/account-and-links.md). `get_usage` reports
   historical spending, not the remaining balance.

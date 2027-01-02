@@ -27,6 +27,8 @@ video the user already has, use the music and sound-effect tools instead.
   that the user did not ask for.
 - `seconds` defaults to 5, `ratio` to 16:9, and `resolution` to 720p (768P on
   MiniMax models). Ask only when the request conflicts with the model's limits.
+- If the user gives only a picture, write a short prompt that describes gentle
+  movement in it. Do not add people, text, or events that they did not ask for.
 - To start from a picture, pass `first_frame_url`; add `last_frame_url` only
   together with it. The video keeps that picture's shape. To show the same
   person, product, or style, pass `reference_image_urls`. Do not combine
@@ -45,7 +47,8 @@ video the user already has, use the music and sound-effect tools instead.
 
 - Both tools return a `task_id`. Fetch it with `get_model_result`, never with
   `get_generation_task`, which is for music, sound effects, subtitles, and
-  dubbing.
+  dubbing. If it is unclear which tool a task ID belongs to and one answers
+  that the task was not found, check the other one before reporting it missing.
 - An image is usually finished at once. A video usually takes one to five
   minutes: check about every 15 seconds. While it is `processing`, never start
   it again.
