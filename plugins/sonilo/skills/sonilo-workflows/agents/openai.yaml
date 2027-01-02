@@ -1,12 +1,12 @@
 interface:
   display_name: "Sonilo Workflows"
-  short_description: "Create music, sound effects, subtitles, and dubbing"
-  default_prompt: "Use $sonilo-workflows with my Sonilo Platform account to create music, sound effects, or a dubbed video and return the actual result links."
+  short_description: "Create music, sound effects, videos, images, and dubbing"
+  default_prompt: "Use $sonilo-workflows with my Sonilo Platform account to create music, sound effects, a dubbed video, or a new video or image and return the actual result links."
 
 dependencies:
   tools:
     - type: "mcp"
       value: "sonilo_platform"
-      description: "Sonilo Platform music, sound-effects, subtitles, and dubbing MCP server"
+      description: "Sonilo Platform music, sound-effects, subtitles, dubbing, video, and image MCP server"
       transport: "streamable_http"
       url: "https://api.sonilo.com/mcp"

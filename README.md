@@ -2,13 +2,14 @@
 
 Generate commercially licensed music, sound effects, newly mixed videos,
 translated subtitles, and dubbed videos
-from text or video, directly in Codex — powered by Sonilo's hosted
+from text or video, and make new videos and images, directly in Codex — powered by Sonilo's hosted
 generation service.
 
-> Status: published. Sonilo 1.0.0 is available in the public
-> [Plugins Directory](https://chatgpt.com/plugins/plugin_asdk_app_6a56e50ff2788191a96c7c8cd84bb6c2).
-> This repository prepares version **1.1.0**; changing this package does not
-> publish a new directory release or deploy the hosted MCP service.
+> Status: published in the public
+> [Plugins Directory](https://chatgpt.com/plugins/plugin_asdk_app_6a56e50ff2788191a96c7c8cd84bb6c2)
+> as version 1.2.1. This repository prepares version **1.3.0**, which adds new
+> videos and images; changing this package does not publish a new directory
+> release or deploy the hosted MCP service.
 
 ## Requirements
 
@@ -64,7 +65,9 @@ shows only the old tools, restart the app before starting a new conversation.
 - Review translated subtitles before dubbing into the requested languages
 - Keep names and terms intact in translations, and set how the dub pronounces them, with a glossary
 - Ask for a music brief, a sound-design brief, or both for a video
-- Use a video, audio, or subtitle file from your computer by uploading it to Sonilo
+- Use a video, audio, image, or subtitle file from your computer by uploading it to Sonilo
+- Make a short video from a description or a picture, with or without sound
+- Make an image from a description, or change and combine pictures
 - Check available account services and historical usage
 - Retrieve an existing generation after waiting or a timeout without resubmission
 
@@ -84,6 +87,9 @@ bundled here; local files go through the hosted upload tool instead.
 - "Translate this demo into Japanese subtitles and keep the name Sonilo as written: `<public HTTPS video URL>`"
 - "Dub this demo into English: `<public HTTPS video URL>`"
 - "Add music to `~/Videos/launch.mp4` and give me the finished video."
+- "Make a 5-second video of a red fox running through fresh snow."
+- "Turn `~/Pictures/bottle.png` into a short video and add soft piano."
+- "Make a square picture of a glass bottle on a marble table."
 - "Is the English dubbing task from earlier finished?"
 
 Use real public HTTPS media URLs in place of the labels above. A local file
@@ -108,12 +114,14 @@ retrieves any existing task before submitting new work.
 
 ## Billing
 
-Generation, transcription, dubbing, and video-analysis tools can consume
+Music, sound, video, and image generation, transcription, dubbing, and video analysis can consume
 your account balance. New accounts get $1 in free credit for signing up with a
 verified email, no card needed. Until money is added, it works for music and
-sound effects, not for video translation, subtitles, or video analysis.
+sound effects, and for some image models. It does not work for new videos, video
+translation, subtitles, or video analysis.
 Multiple music variants and multi-language dubbing can cost more. Account and usage
-tools (`get_account_services`, `get_usage`, `get_generation_task`) are
+tools (`get_account_services`, `get_usage`, `list_models`,
+`get_generation_task`, `get_model_result`) are
 read-only and never incur a charge. Uploading a file is also free. Paid tools run only after you explicitly
 ask for them.
 

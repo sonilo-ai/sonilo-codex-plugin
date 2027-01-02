@@ -1,0 +1,36 @@
+{
+  "status": "Draft for 1.3.0, January 1, 2027. Adds new videos and images. Not submitted. Translations were drafted by Claude and have not had native review.",
+  "subtitle": "Music, sound, video & images",
+  "english": "Create licensed music, sound effects, and multilingual dubbing for your videos with Sonilo, and make new videos and images.\n\n• Generate music from a description or matched to a video.\n• Get back newly mixed videos with music and sound effects added, keeping speech clear.\n• Translate a video's subtitles, review them, then create a dubbed version in other languages.\n• Make a short video or an image from a description or a picture.\n\nWork from public links or files on your computer; files are uploaded to Sonilo for processing. Requires a Sonilo Platform account. Sonilo.com creator accounts are separate.",
+  "appDescription": "Generate fully licensed AI music, background music, sound effects, and video soundtracks from a simple prompt or a video. Sonilo can match audio to your video, keep speech clear, mix music or sound effects into a new video, and automatically lower background music under voiceovers. It can also translate videos, and make short videos and images. Use it for social videos, product demos, podcasts, ads, games, presentations, and more.",
+  "prompts": [
+    "Add music and sound effects to my video, keeping the voices clear.",
+    "Make a 5-second video of a red fox running through fresh snow.",
+    "Translate my video into English subtitles for me to review before dubbing."
+  ],
+  "capabilities": [
+    "Music generation",
+    "Sound-effect generation",
+    "Video soundtrack generation",
+    "Video sound-effect generation",
+    "Combined music and sound effects",
+    "Audio ducking",
+    "Music variants and stems",
+    "Subtitle review, glossary and dubbing",
+    "Video generation",
+    "Image generation",
+    "Usage reporting",
+    "Generation-task retrieval"
+  ],
+  "translations": {
+    "de-DE": "Erstelle mit Sonilo lizenzierte Musik, Soundeffekte und mehrsprachige Synchronisationen für deine Videos sowie neue Videos und Bilder.\n\n• Erzeuge Musik aus einer Beschreibung oder passend zu einem Video.\n• Erhalte neu abgemischte Videos mit Musik und Soundeffekten, bei denen Sprache klar verständlich bleibt.\n• Übersetze die Untertitel eines Videos, prüfe sie und erstelle dann eine synchronisierte Fassung in anderen Sprachen.\n• Erstelle ein kurzes Video oder ein Bild aus einer Beschreibung oder einem Bild.\n\nNutze öffentliche Links oder Dateien auf deinem Computer; Dateien werden zur Verarbeitung zu Sonilo hochgeladen. Ein Sonilo Platform-Konto ist erforderlich. Sonilo.com-Creator-Konten sind separat.",
+    "es-419": "Crea música con licencia, efectos de sonido y doblaje en varios idiomas para tus videos con Sonilo, y también videos e imágenes nuevos.\n\n• Genera música a partir de una descripción o adaptada a un video.\n• Obtén videos nuevos con música y efectos de sonido mezclados, manteniendo las voces claras.\n• Traduce los subtítulos de un video, revísalos y luego crea una versión doblada en otros idiomas.\n• Crea un video corto o una imagen a partir de una descripción o de una imagen.\n\nUsa enlaces públicos o archivos de tu computadora; los archivos se suben a Sonilo para procesarlos. Requiere una cuenta de Sonilo Platform. Las cuentas de creadores de Sonilo.com son independientes.",
+    "fr-FR": "Créez avec Sonilo de la musique sous licence, des effets sonores et des doublages multilingues pour vos vidéos, ainsi que de nouvelles vidéos et images.\n\n• Générez de la musique à partir d’une description ou adaptée à une vidéo.\n• Recevez de nouvelles vidéos mixées avec musique et effets sonores, tout en gardant les voix claires.\n• Traduisez les sous-titres d’une vidéo, relisez-les, puis créez une version doublée dans d’autres langues.\n• Créez une courte vidéo ou une image à partir d’une description ou d’une image.\n\nUtilisez des liens publics ou des fichiers de votre ordinateur ; les fichiers sont envoyés à Sonilo pour traitement. Un compte Sonilo Platform est requis. Les comptes créateurs Sonilo.com sont distincts.",
+    "it-IT": "Crea con Sonilo musica con licenza, effetti sonori e doppiaggi multilingue per i tuoi video, oltre a nuovi video e immagini.\n\n• Genera musica da una descrizione o abbinata a un video.\n• Ottieni nuovi video mixati con musica ed effetti sonori, mantenendo le voci chiare.\n• Traduci i sottotitoli di un video, rivedili e poi crea una versione doppiata in altre lingue.\n• Crea un breve video o un’immagine da una descrizione o da un’immagine.\n\nUsa link pubblici o file sul tuo computer; i file vengono caricati su Sonilo per l’elaborazione. È necessario un account Sonilo Platform. Gli account creator Sonilo.com sono separati.",
+    "ja-JP": "Soniloで、動画向けのライセンス済み音楽、効果音、多言語の吹き替えを作成できます。新しい動画や画像も作れます。\n\n• テキストの説明から、または動画に合わせて音楽を生成できます。\n• 音楽と効果音を加えた新しい動画を作成し、声は聞き取りやすく保ちます。\n• 動画の字幕を翻訳・確認してから、他の言語の吹き替え版を作成できます。\n• 説明文や画像から、短い動画や画像を作成できます。\n\n公開リンクまたはお使いのコンピューター上のファイルを利用できます。ファイルは処理のためSoniloにアップロードされます。Sonilo Platformアカウントが必要です。Sonilo.comのクリエイターアカウントは別です。",
+    "ko-KR": "Sonilo로 동영상에 사용할 라이선스 음악, 음향 효과, 다국어 더빙을 만들고, 새 동영상과 이미지도 만드세요.\n\n• 텍스트 설명이나 동영상에 맞춰 음악을 생성하세요.\n• 음악과 음향 효과를 더한 새 동영상을 받고, 음성은 선명하게 유지하세요.\n• 동영상 자막을 번역하고 검토한 다음 다른 언어로 더빙된 버전을 만드세요.\n• 설명이나 이미지로 짧은 동영상이나 이미지를 만드세요.\n\n공개 링크나 컴퓨터에 있는 파일을 사용할 수 있으며, 파일은 처리를 위해 Sonilo에 업로드됩니다. Sonilo Platform 계정이 필요합니다. Sonilo.com 크리에이터 계정은 별도입니다.",
+    "pt-PT": "Crie música licenciada, efeitos sonoros e dobragens em vários idiomas para os seus vídeos com o Sonilo, e também novos vídeos e imagens.\n\n• Gere música a partir de uma descrição ou adaptada a um vídeo.\n• Receba novos vídeos com música e efeitos sonoros misturados, mantendo as vozes claras.\n• Traduza as legendas de um vídeo, reveja-as e depois crie uma versão dobrada noutros idiomas.\n• Crie um vídeo curto ou uma imagem a partir de uma descrição ou de uma imagem.\n\nUtilize ligações públicas ou ficheiros do seu computador; os ficheiros são carregados para o Sonilo para processamento. É necessária uma conta Sonilo Platform. As contas de criadores do Sonilo.com são separadas.",
+    "zh-CN": "用 Sonilo 为你的视频制作已获授权的音乐、音效和多语言配音，也可以生成新的视频和图片。\n\n• 根据文字描述或视频内容生成音乐。\n• 获得加入音乐和音效的新视频，同时保持人声清晰。\n• 先翻译并检查视频字幕，再生成其他语言的配音版本。\n• 用文字描述或图片生成短视频或图片。\n\n可使用公开链接或电脑上的文件；文件会上传到 Sonilo 进行处理。需要 Sonilo Platform 账户。Sonilo.com 创作者账户与 Platform 账户分开。",
+    "zh-HK": "用 Sonilo 為你的影片製作已獲授權的音樂、音效和多語言配音，也可以生成新的影片和圖片。\n\n• 根據文字描述或影片內容生成音樂。\n• 取得加入音樂和音效的新影片，同時保持人聲清晰。\n• 先翻譯並檢查影片字幕，再生成其他語言的配音版本。\n• 用文字描述或圖片生成短片或圖片。\n\n可使用公開連結或電腦上的檔案；檔案會上載到 Sonilo 進行處理。需要 Sonilo Platform 帳戶。Sonilo.com 創作者帳戶與 Platform 帳戶分開。"
+  }
+}
