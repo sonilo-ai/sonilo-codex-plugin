@@ -33,9 +33,14 @@ sound effects, subtitles and dubbing, and so does its listing.
 
 ## Before submitting
 
-1. In the OpenAI dashboard, confirm that `list_models`, `generate_video`,
-   `generate_image` and `get_model_result` passed the tool scan. Until they
-   do, the directory version cannot call them. Not checked yet.
+1. Get `generate_video` and `generate_image` accepted by OpenAI. Seen on the
+   public plugin page on January 1, 2027 (Apps > Sonilo lists the tools
+   ChatGPT uses): 18 tools, with `list_models` and `get_model_result` among
+   them, but not `generate_video`, `generate_image` or `chat`. Until they are
+   listed, the directory version cannot make videos or images. The reason is
+   only visible in the OpenAI dashboard of the account that owns the plugin;
+   the shawn@sonilo.com login does not show it. Submission emails went to
+   dev@sonilo.com.
 2. Try it with a real account in ChatGPT and in Codex: one video, one image,
    one video with music added.
 3. Have someone who reads the languages check the translations.
